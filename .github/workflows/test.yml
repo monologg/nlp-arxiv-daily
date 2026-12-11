@@ -24,15 +24,19 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python 3.13
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.4"
+          # Fail when this setup-uv release does not know the checksum of that uv version
+          require-checksums: true
 
       - name: Run unit tests
         run: make test
